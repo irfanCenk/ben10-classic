@@ -26,7 +26,7 @@
     const b64 = (buf) => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
     let done = 0, i = 0;
     const one = async ([p, [h, size]]) => {
-      const same = cur?.files?.[p]?.[0] === h, url = same ? p : UPD + p.split('/').map(encodeURIComponent).join('/');
+      const same = cur?.files?.[p]?.[0] === h, url = same ? p : UPD + p.split('/').map(encodeURIComponent).join('/') + '?v=' + rem.v; // ?v: Pages önbelleği eski kopyayı vermesin
       const buf = await fetch(url, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(p); return r.arrayBuffer(); });
       if (!same && (await hex(buf)) !== h) throw new Error('bozuk ' + p);
       await FS.writeFile({ path: `${dir}/${p}`, data: b64(buf), directory: 'DATA', recursive: true });
