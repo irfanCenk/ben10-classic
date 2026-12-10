@@ -99,6 +99,7 @@
   #menu button[hidden] { display: none; }
   #menu .srow { display: flex; gap: 8px; margin: 6px 0 12px; }
   #menu .vrow { display: flex; align-items: center; gap: 12px; margin: 8px 0; cursor: pointer; } #menu .vrow span { width: 120px; } #menu .vrow i { width: 44px; font-style: normal; text-align: right; color: #cfe8b0; }
+  #menu .vrow select { flex: 1; background: #111; color: #fff; border: 1px solid #8fe000; border-radius: 6px; padding: 4px; }
   #menu .vrow input { flex: 1; accent-color: #8fe000; height: 22px; cursor: pointer; }
   #menu .srow input { flex: 1; min-width: 0; padding: 8px 10px; font: 13px ui-monospace, monospace; color: #e8ffd0; background: #0b1406; border: 2px solid #2f5a10; border-radius: 6px; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
   #menu .srow button { width: auto; margin: 0; padding: 8px 14px; font-size: 14px; text-align: center; }
@@ -302,7 +303,7 @@
   @media (max-width: 700px), (max-height: 480px) { #langPick h1 { font-size: 34px; } #langPick button svg { width: 150px; height: 100px; } #langPick button { font-size: 22px; } #langPick .flags { gap: 22px; } }
 </style>
 <script src="app-update.js"></script> <!-- Android uygulamasında açılışta otomatik güncelleme; web'de bir şey yapmaz -->
-  <script type="module" crossorigin src="./assets/index-6I0pWcb9.js"></script>
+  <script type="module" crossorigin src="./assets/index-BQsBw8z3.js"></script>
 </head>
 <body class="menu">
 <div id="langPick" hidden>
@@ -483,6 +484,8 @@
     <label class="vrow"><span>Efektler</span><input type="range" min="0" max="150" step="5" data-v="sfx"><i></i></label>
     <label class="vrow"><span>Ortam sesleri</span><input type="range" min="0" max="150" step="5" data-v="amb"><i></i></label>
     <label class="vrow"><span>Arayüz</span><input type="range" min="0" max="150" step="5" data-v="ui"><i></i></label>
+    <b>Dönüşüm klipleri</b>
+    <label class="vrow"><span>Dizideki sekans</span><select id="clipSel"><option value="off">Kapalı</option><option value="first">İlk seferde</option><option value="always">Her seferinde</option></select></label>
   </div>
   <div class="keys" id="saveBox">
     <b>Bu cihazın kayıt kodu</b><br>Kopyala, kendine gönder (mesaj, not), öbür cihazda aşağıya yapıştır.
